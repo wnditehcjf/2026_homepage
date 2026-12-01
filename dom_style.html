@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOM 스타일 변환 실험기</title>
+    <title>실습 3: 스타일 변환 - 이현우 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        body {
-            font-family: 'Noto Sans KR', sans-serif;
-            text-align: center;
-            padding: 50px;
-        }
 
+        .lab-area {
+            text-align: center;
+            margin-top: 20px;
+        }
         #target {
             font-size: 20px;
             font-weight: bold;
@@ -18,9 +18,9 @@
             border: 2px solid #ccc;
             margin: 20px auto;
             width: 80%;
-            transition: all 0.3s; 
+            transition: all 0.3s;
         }
-        button {
+        .lab-btn {
             padding: 10px 15px;
             font-size: 16px;
             margin: 5px;
@@ -29,21 +29,86 @@
             border: 1px solid #999;
             border-radius: 5px;
         }
-        button:hover {
+        .lab-btn:hover {
             background-color: #ddd;
+        }
+
+        .nav-controls {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .control-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #3f51b5;
+            background-color: #ffffff;
+            color: #3f51b5;
+            font-weight: bold;
+        }
+        .control-btn:hover {
+            background-color: #3f51b5;
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
-    <h2>DOM 스타일 변환 실험기</h2>
 
-    <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+    <div class="container">
 
-    <div>
-        <button onclick="changeColor()">글자색 변경</button>
-        <button onclick="changeSize()">크게 보기</button>
-        <button onclick="changeBg()">배경 강조</button>
-        <button onclick="toggleVisibility()">숨기기/보이기</button>
+        <header id="top-banner" class="rounded-box large-box">
+            <h1>이름: 이현우</h1>
+            <p>한 줄 소개: 반갑습니다! 이현우입니다.</p>
+        </header>
+
+        <main id="main-view">
+
+            <section id="home-section" class="rounded-box medium-box">
+                <h2>실습 3: DOM 스타일 변환 실험기</h2>
+                <p>각 버튼을 눌러 아래 문장의 스타일을 실시간으로 변경해 보세요. (F5를 누르면 초기화됩니다)</p>
+
+                <div class="lab-area">
+                    <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+
+                    <div>
+                        <button class="lab-btn" onclick="changeColor()">글자색 변경</button>
+                        <button class="lab-btn" onclick="changeSize()">크게 보기</button>
+                        <button class="lab-btn" onclick="changeBg()">배경 강조</button>
+                        <button class="lab-btn" onclick="toggleVisibility()">숨기기/보이기</button>
+                    </div>
+
+                    <div class="nav-controls">
+                        <button class="control-btn" onclick="location.reload()">다시 시작 (F5)</button>
+                        <button class="control-btn" onclick="location.href='portfolio.html'">← 포트폴리오로 돌아가기</button>
+                    </div>
+                </div>
+            </section>
+
+            <nav id="card-grid" aria-label="주요 메뉴 카드">
+                <a href="index.html" class="nav-card rounded-card">
+                    <h3>Home</h3>
+                    <p>메인 화면으로 이동</p>
+                </a>
+                <a href="about.html" class="nav-card rounded-card">
+                    <h3>About</h3>
+                    <p>소개 페이지로 이동</p>
+                </a>
+                <a href="portfolio.html" class="nav-card rounded-card">
+                    <h3>Portfolio</h3>
+                    <p>과제 목록으로 이동</p>
+                </a>
+                <a href="contact.html" class="nav-card rounded-card">
+                    <h3>Contact</h3>
+                    <p>연락처 페이지로 이동</p>
+                </a>
+            </nav>
+
+        </main>
     </div>
 
     <script>
