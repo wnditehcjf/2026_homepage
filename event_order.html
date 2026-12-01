@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 5: 스마트 피자 주문서 - 이현우 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab-area {
+            margin-top: 20px;
+        }
+        #menu_box {
+            background-color: #f7f8fc;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+        #menu_box h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #3f51b5;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ececec;
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        .menu-item label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .menu-qty {
+            width: 56px;
+            padding: 4px 6px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form-row {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .form-row label {
+            font-weight: bold;
+            min-width: 80px;
+        }
+        .text-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        #total {
+            width: 120px;
+            padding: 8px 10px;
+            border: 1px solid #3f51b5;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: right;
+            color: #3f51b5;
+            background-color: #f0f2ff;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            background-color: #3f51b5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #303f9f;
+        }
+        .nav-controls {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #3f51b5;
+            background-color: #ffffff;
+            color: #3f51b5;
+            font-weight: bold;
+        }
+        .control-btn:hover {
+            background-color: #3f51b5;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header id="top-banner" class="rounded-box large-box">
+            <h1>이름: 이현우</h1>
+            <p>한 줄 소개: 반갑습니다! 이현우입니다.</p>
+        </header>
+
+        <main id="main-view">
+
+            <section id="home-section" class="rounded-box medium-box">
+                <h2>실습 5: 스마트 피자 주문서</h2>
+                <p>원하는 메뉴와 수량을 선택하면 총액이 실시간으로 계산됩니다. (F5를 누르면 초기화됩니다)</p>
+
+                <div class="lab-area">
+                    <form onsubmit="return validate(event)">
+                        <div id="menu_box">
+                            <h4>[메뉴 선택]</h4>
+
+                            <div class="menu-item">
+                                <label>
+                                    <input type="checkbox" class="menu-check" value="15000" onchange="recalc()">
+                                    콤비네이션 피자 (15,000원)
+                                </label>
+                                <span>
+                                    <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+                                </span>
+                            </div>
+
+                            <div class="menu-item">
+                                <label>
+                                    <input type="checkbox" class="menu-check" value="16000" onchange="recalc()">
+                                    페퍼로니 피자 (16,000원)
+                                </label>
+                                <span>
+                                    <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+                                </span>
+                            </div>
+
+                            <div class="menu-item">
+                                <label>
+                                    <input type="checkbox" class="menu-check" value="14000" onchange="recalc()">
+                                    치즈 피자 (14,000원)
+                                </label>
+                                <span>
+                                    <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+                                </span>
+                            </div>
+
+                            <div class="menu-item">
+                                <label>
+                                    <input type="checkbox" class="menu-check" value="2000" onchange="recalc()">
+                                    콜라 1.25L (2,000원)
+                                </label>
+                                <span>
+                                    <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()"> 개
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="address">배달 주소</label>
+                            <input type="text" id="address" class="text-input" placeholder="배달 받으실 주소를 입력하세요" onblur="checkAddress(this)">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="total">총 결제 금액</label>
+                            <input type="text" id="total" value="0" readonly> 원
+                        </div>
+
+                        <button type="submit" class="submit-btn">주문하기</button>
+                    </form>
+
+                    <div class="nav-controls">
+                        <button type="button" class="control-btn" onclick="location.reload()">다시 시작 (F5)</button>
+                        <button type="button" class="control-btn" onclick="location.href='portfolio.html'">← 포트폴리오로 돌아가기</button>
+                    </div>
+                </div>
+            </section>
+
+            <nav id="card-grid" aria-label="주요 메뉴 카드">
+                <a href="index.html" class="nav-card rounded-card">
+                    <h3>Home</h3>
+                    <p>메인 화면으로 이동</p>
+                </a>
+                <a href="about.html" class="nav-card rounded-card">
+                    <h3>About</h3>
+                    <p>소개 페이지로 이동</p>
+                </a>
+                <a href="portfolio.html" class="nav-card rounded-card">
+                    <h3>Portfolio</h3>
+                    <p>과제 목록으로 이동</p>
+                </a>
+                <a href="contact.html" class="nav-card rounded-card">
+                    <h3>Contact</h3>
+                    <p>연락처 페이지로 이동</p>
+                </a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script>
+        function recalc() {
+            var total = 0;
+            var checks = document.getElementsByClassName("menu-check");
+            var qtys = document.getElementsByClassName("menu-qty");
+
+            for (var i = 0; i < checks.length; i++) {
+                if (checks[i].checked) { 
+                    var price = parseInt(checks[i].value);
+                    var quantity = parseInt(qtys[i].value) || 0;
+                    total += price * quantity;
+                }
+            }
+            document.getElementById("total").value = total;
+        }
+
+        function checkAddress(obj) { 
+            if (obj.value.trim() == "") {
+                alert("배달 주소를 입력해주세요!");
+                obj.focus();
+            }
+        }
+
+        function validate(e) { 
+            var total = parseInt(document.getElementById("total").value);
+            var addr = document.getElementById("address");
+
+            if (total == 0) {
+                alert("메뉴를 선택해주세요.");
+            } else if (addr.value.trim() == "") {
+                alert("배달 주소를 입력해주세요.");
+                addr.focus();
+            } else {
+                alert("주문 완료! 총액: " + total + "원");
+            }
+
+            e.preventDefault(); 
+            return false;
+        }
+    </script>
+</body>
+</html>
