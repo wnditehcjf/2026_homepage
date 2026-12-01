@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 4: 댓글 추가/삭제 - 이현우 포트폴리오</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab-area {
+            margin-top: 20px;
+        }
+        #commentList {
+            list-style-type: disc;
+            padding-left: 24px;
+            margin: 16px 0;
+            min-height: 40px;
+        }
+        #commentList li {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background-color: #f7f8fc;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #commentList li:hover {
+            background-color: #ffebee;
+            text-decoration: line-through;
+        }
+
+        .nav-controls {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #3f51b5;
+            background-color: #ffffff;
+            color: #3f51b5;
+            font-weight: bold;
+        }
+        .control-btn:hover {
+            background-color: #3f51b5;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header id="top-banner" class="rounded-box large-box">
+            <h1>이름: 이현우</h1>
+            <p>한 줄 소개: 반갑습니다! 이현우입니다.</p>
+        </header>
+
+        <main id="main-view">
+
+            <section id="home-section" class="rounded-box medium-box">
+                <h2>실습 4: 댓글 추가/삭제 프로그램</h2>
+                <p>추가된 댓글을 클릭하면 삭제됩니다. (F5를 누르면 초기화되고 다시 입력창이 뜹니다)</p>
+
+                <div class="lab-area">
+                    <h3>댓글 목록</h3>
+                    <ul id="commentList"></ul>
+
+                    <div class="nav-controls">
+                        <button class="control-btn" onclick="addComment()">댓글 추가</button>
+                        <button class="control-btn" onclick="location.reload()">다시 시작 (F5)</button>
+                        <button class="control-btn" onclick="location.href='portfolio.html'">← 포트폴리오로 돌아가기</button>
+                    </div>
+                </div>
+            </section>
+
+            <nav id="card-grid" aria-label="주요 메뉴 카드">
+                <a href="index.html" class="nav-card rounded-card">
+                    <h3>Home</h3>
+                    <p>메인 화면으로 이동</p>
+                </a>
+                <a href="about.html" class="nav-card rounded-card">
+                    <h3>About</h3>
+                    <p>소개 페이지로 이동</p>
+                </a>
+                <a href="portfolio.html" class="nav-card rounded-card">
+                    <h3>Portfolio</h3>
+                    <p>과제 목록으로 이동</p>
+                </a>
+                <a href="contact.html" class="nav-card rounded-card">
+                    <h3>Contact</h3>
+                    <p>연락처 페이지로 이동</p>
+                </a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script>
+        function addComment() {
+            var inputStr = prompt("댓글 내용을 입력하세요:");
+
+            if (inputStr != null && inputStr.trim() != "") {
+                var parent = document.getElementById("commentList");
+
+                var newLi = document.createElement("li");
+                newLi.innerHTML = inputStr;
+
+                newLi.onclick = function() {
+                    var p = this.parentElement;
+                    p.removeChild(this);        
+                };
+
+                parent.appendChild(newLi);
+            }
+        }
+
+        window.onload = function() {
+            addComment();
+        };
+    </script>
+</body>
+</html>
