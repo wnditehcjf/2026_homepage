@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실습 6: 키보드 자동차 - 이현우 포트폴리오</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab-area {
+            margin-top: 20px;
+        }
+
+        #stage {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            border: 5px solid red; 
+            box-sizing: border-box;
+            background-color: #f9faff;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        #car {
+            position: absolute; 
+            left: 100px;
+            top: 100px;
+            width: 80px;
+            height: 40px;
+            background: violet;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            user-select: none;
+        }
+        .status-text {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            text-align: center;
+        }
+
+        .nav-controls {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 6px;
+            border: 1px solid #3f51b5;
+            background-color: #ffffff;
+            color: #3f51b5;
+            font-weight: bold;
+        }
+        .control-btn:hover {
+            background-color: #3f51b5;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header id="top-banner" class="rounded-box large-box">
+            <h1>이름: 이현우</h1>
+            <p>한 줄 소개: 반갑습니다! 이현우입니다.</p>
+        </header>
+
+        <main id="main-view">
+
+            <section id="home-section" class="rounded-box medium-box">
+                <h2>실습 6: 키보드 자동차</h2>
+                <p>방향키(←, ↑, →, ↓)로 자동차를 움직여 보세요. (F5를 누르면 처음 위치로 돌아갑니다)</p>
+
+                <div class="lab-area">
+                    <div id="stage">
+                        <div id="car">CAR</div>
+                    </div>
+                    <p id="coord" class="status-text">현재 좌표: X = 100px, Y = 100px</p>
+
+                    <div class="nav-controls">
+                        <button type="button" class="control-btn" onclick="location.reload()">다시 시작 (F5)</button>
+                        <button type="button" class="control-btn" onclick="location.href='portfolio.html'">← 포트폴리오로 돌아가기</button>
+                    </div>
+                </div>
+            </section>
+
+            <nav id="card-grid" aria-label="주요 메뉴 카드">
+                <a href="index.html" class="nav-card rounded-card">
+                    <h3>Home</h3>
+                    <p>메인 화면으로 이동</p>
+                </a>
+                <a href="about.html" class="nav-card rounded-card">
+                    <h3>About</h3>
+                    <p>소개 페이지로 이동</p>
+                </a>
+                <a href="portfolio.html" class="nav-card rounded-card">
+                    <h3>Portfolio</h3>
+                    <p>과제 목록으로 이동</p>
+                </a>
+                <a href="contact.html" class="nav-card rounded-card">
+                    <h3>Contact</h3>
+                    <p>연락처 페이지로 이동</p>
+                </a>
+            </nav>
+
+        </main>
+    </div>
+
+    <script>
+        var x = 100, y = 100; 
+        var step = 10;        
+        var borderWidth = 5;  
+
+        window.onload = function() {
+            var stage = document.getElementById("stage");
+            var car = document.getElementById("car");
+            var coord = document.getElementById("coord");
+
+            window.onkeydown = function(e) {
+                if (e.keyCode >= 37 && e.keyCode <= 40) {
+                    e.preventDefault();
+                }
+
+                // 37: Left, 38: Up, 39: Right, 40: Down
+                switch (e.keyCode) {
+                    case 37: x -= step; break; 
+                    case 38: y -= step; break;
+                    case 39: x += step; break; 
+                    case 40: y += step; break; 
+                    default: return;
+                }
+
+    
+                var maxX = stage.clientWidth - car.offsetWidth;
+                var maxY = stage.clientHeight - car.offsetHeight;
+
+                if (x < 0) x = 0;
+                if (y < 0) y = 0;
+                if (x > maxX) x = maxX;
+                if (y > maxY) y = maxY;
+
+                car.style.left = x + "px";
+                car.style.top = y + "px";
+                coord.innerText = "현재 좌표: X = " + x + "px, Y = " + y + "px";
+            };
+        };
+    </script>
+</body>
+</html>
