@@ -177,7 +177,7 @@
 
                         <div class="form-row">
                             <label for="address">배달 주소</label>
-                            <input type="text" id="address" class="text-input" placeholder="배달 받으실 주소를 입력하세요" onblur="checkAddress(this)">
+                            <input type="text" id="address" class="text-input" placeholder="배달 받으실 주소를 입력하세요" >
                         </div>
 
                         <div class="form-row">
@@ -217,45 +217,38 @@
         </main>
     </div>
 
-    <script>
-        function recalc() {
-            var total = 0;
-            var checks = document.getElementsByClassName("menu-check");
-            var qtys = document.getElementsByClassName("menu-qty");
+ <script>
+    function recalc() {
+        var total = 0;
+        var checks = document.getElementsByClassName("menu-check");
+        var qtys = document.getElementsByClassName("menu-qty");
 
-            for (var i = 0; i < checks.length; i++) {
-                if (checks[i].checked) { 
-                    var price = parseInt(checks[i].value);
-                    var quantity = parseInt(qtys[i].value) || 0;
-                    total += price * quantity;
-                }
-            }
-            document.getElementById("total").value = total;
-        }
-
-        function checkAddress(obj) { 
-            if (obj.value.trim() == "") {
-                alert("배달 주소를 입력해주세요!");
-                obj.focus();
+        for (var i = 0; i < checks.length; i++) {
+            if (checks[i].checked) {
+                var price = parseInt(checks[i].value);
+                var quantity = parseInt(qtys[i].value) || 0;
+                total += price * quantity;
             }
         }
+        document.getElementById("total").value = total;
+    }
 
-        function validate(e) { 
-            var total = parseInt(document.getElementById("total").value);
-            var addr = document.getElementById("address");
+    function validate(e) {
+        var total = parseInt(document.getElementById("total").value);
+        var addr = document.getElementById("address");
 
-            if (total == 0) {
-                alert("메뉴를 선택해주세요.");
-            } else if (addr.value.trim() == "") {
-                alert("배달 주소를 입력해주세요.");
-                addr.focus();
-            } else {
-                alert("주문 완료! 총액: " + total + "원");
-            }
-
-            e.preventDefault(); 
-            return false;
+        if (total == 0) {
+            alert("메뉴를 선택해주세요.");
+        } else if (addr.value.trim() == "") {
+            alert("배달 주소를 입력해주세요.");
+            addr.focus();
+        } else {
+            alert("주문 완료! 총액: " + total + "원");
         }
-    </script>
+
+        e.preventDefault();
+        return false;
+    }
+</script>
 </body>
 </html>
