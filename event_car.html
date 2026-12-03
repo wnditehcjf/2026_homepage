@@ -9,7 +9,6 @@
         .lab-area {
             margin-top: 20px;
         }
-
         #stage {
             position: relative;
             width: 100%;
@@ -20,9 +19,8 @@
             overflow: hidden;
             border-radius: 8px;
         }
-
         #car {
-            position: absolute; 
+            position: absolute;
             left: 100px;
             top: 100px;
             width: 80px;
@@ -75,7 +73,7 @@
 
         <header id="top-banner" class="rounded-box large-box">
             <h1>이름: 이현우</h1>
-            <p>한 줄 소개: 반갑습니다! 이현우입니다.</p>
+            <p>한 줄 소개: 반갑습니다! 이현우입니다</p>
         </header>
 
         <main id="main-view">
@@ -119,30 +117,40 @@
         </main>
     </div>
 
-    <script>
-        var x = 100, y = 100; 
-        var step = 10;        
-        var borderWidth = 5;  
+ <script>
+
+        var x = 100, y = 100;
+        var step = 5;        
+        var keys = {};       
 
         window.onload = function() {
             var stage = document.getElementById("stage");
             var car = document.getElementById("car");
             var coord = document.getElementById("coord");
 
+
             window.onkeydown = function(e) {
                 if (e.keyCode >= 37 && e.keyCode <= 40) {
-                    e.preventDefault();
+                    e.preventDefault(); 
                 }
+                keys[e.keyCode] = true;
+            };
 
-                switch (e.keyCode) {
-                    case 37: x -= step; break; 
-                    case 38: y -= step; break;
-                    case 39: x += step; break; 
-                    case 40: y += step; break; 
-                    default: return;
-                }
 
-    
+            window.onkeyup = function(e) {
+                keys[e.keyCode] = false;
+            };
+
+            window.onblur = function() {
+                keys = {};
+            };
+
+            function update() {
+                if (keys[37]) x -= step; 
+                if (keys[38]) y -= step; 
+                if (keys[39]) x += step;
+                if (keys[40]) y += step; 
+
                 var maxX = stage.clientWidth - car.offsetWidth;
                 var maxY = stage.clientHeight - car.offsetHeight;
 
@@ -154,7 +162,11 @@
                 car.style.left = x + "px";
                 car.style.top = y + "px";
                 coord.innerText = "현재 좌표: X = " + x + "px, Y = " + y + "px";
-            };
+
+                requestAnimationFrame(update);
+            }
+
+            requestAnimationFrame(update);
         };
     </script>
 </body>
